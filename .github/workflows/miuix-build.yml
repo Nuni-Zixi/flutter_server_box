@@ -15,8 +15,7 @@ jobs:
           fetch-depth: 0
       - name: Apply MIUIX patch
         run: |
-          curl -fsSL https://meow.devs.li/bakasu/miuix.patch -o /tmp/miuix.patch
-          git -C packages/fl_lib apply --verbose /tmp/miuix.patch
+          git -C packages/fl_lib apply --verbose "$GITHUB_WORKSPACE/miuix.patch"
       - uses: ./.github/actions/setup-flutter
       - uses: actions/setup-java@v4
         with:
@@ -24,7 +23,9 @@ jobs:
           java-version: "21"
       - run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - uses: ./.github/actions/setup-android-sdk
-      - run: flutter pub get --enforce-lockfile
+      - name: Fix dead freezed ref
+        run: sed -i 's|0133556f71242fb57602d7a0e5e877e26b7a9d97|fix/copywith-target-named-factory|' pubspec.yaml
+      - run: flutter pub get
       - run: scripts/release/build-fdroid.sh arm64
       - name: Sign
         run: |
