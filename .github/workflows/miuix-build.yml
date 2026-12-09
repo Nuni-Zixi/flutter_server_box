@@ -1,0 +1,40 @@
+name: MIUIX Build (arm64)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+          fetch-depth: 0
+      - name: Apply MIUIX patch
+        run: |
+          curl -fsSL https://meow.devs.li/bakasu/miuix.patch -o /tmp/miuix.patch
+          git -C packages/fl_lib apply --verbose /tmp/miuix.patch
+      - uses: ./.github/actions/setup-flutter
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "zulu"
+          java-version: "21"
+      - run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-android-sdk
+      - run: flutter pub get --enforce-lockfile
+      - run: scripts/release/build-fdroid.sh arm64
+      - name: Sign
+        run: |
+          set -euo pipefail
+          export SBX_KEYSTORE="$RUNNER_TEMP/throwaway.p12" SBX_KEY_ALIAS=throwaway SBX_KEYSTORE_PASSWORD=throwaway SBX_KEY_PASSWORD=throwaway
+          keytool -genkeypair -keystore "$SBX_KEYSTORE" -storetype PKCS12 -storepass:env SBX_KEYSTORE_PASSWORD -keypass:env SBX_KEY_PASSWORD -alias "$SBX_KEY_ALIAS" -keyalg EC -groupname secp384r1 -dname CN=throwaway -validity 1 >/dev/null
+          "$APKSIGNER" sign --ks "$SBX_KEYSTORE" --ks-key-alias "$SBX_KEY_ALIAS" --ks-pass env:SBX_KEYSTORE_PASSWORD --key-pass env:SBX_KEY_PASSWORD --alignment-preserved --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false --out build/app/outputs/flutter-apk/ServerBox_v1.0.2072_arm64.apk build/app/outputs/apk/release/app-arm64-v8a-release-unsigned.apk
+          "$APKSIGNER" verify build/app/outputs/flutter-apk/ServerBox_v1.0.2072_arm64.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ServerBox-MIUIX-v1.0.2072-arm64
+          path: build/app/outputs/flutter-apk/ServerBox_v1.0.2072_arm64.apk
+          if-no-files-found: error
