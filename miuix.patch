@@ -1,0 +1,333 @@
+diff --git a/assets/themes/miuix/manifest.toml b/assets/themes/miuix/manifest.toml
+new file mode 100644
+index 0000000..9758410
+--- /dev/null
++++ b/assets/themes/miuix/manifest.toml
+@@ -0,0 +1,290 @@
++#:schema https://raw.githubusercontent.com/lollipopkit/flutter_server_box/main/docs/schemas/fsbt-manifest.schema.json
++# MIUIX: a HyperOS / Miuix-style theme for ServerBox.
++# Xiaomi blue accent, neutral gray pages standing behind white (light) or
++# near-black (dark) rounded cards, MingCute glyphs, large corner radii and
++# roomy density — the Miuix design language expressed in this app's own
++# theme-package format.
++
++id = "miuix"
++name = "MIUIX"
++modes = ["light", "dark"]
++
++[schema]
++min = 3
++max = 3
++
++[colors]
++mode = 0
++seed = 0xFF3482FF
++
++[colors.palette.light]
++primary = 0xFF3482FF
++onPrimary = 0xFFFFFFFF
++primaryContainer = 0xFFDCE9FF
++onPrimaryContainer = 0xFF003E8F
++secondary = 0xFF6B7A90
++onSecondary = 0xFFFFFFFF
++secondaryContainer = 0xFFE8EDF5
++onSecondaryContainer = 0xFF3A4657
++tertiary = 0xFF00B578
++onTertiary = 0xFFFFFFFF
++tertiaryContainer = 0xFFD2F2E4
++onTertiaryContainer = 0xFF00563A
++error = 0xFFE9463B
++onError = 0xFFFFFFFF
++errorContainer = 0xFFFBDCD9
++onErrorContainer = 0xFF8F1D14
++surface = 0xFFF5F5F5
++surfaceDim = 0xFFEDEDED
++surfaceBright = 0xFFFFFFFF
++surfaceContainerLowest = 0xFFFFFFFF
++surfaceContainerLow = 0xFFFFFFFF
++surfaceContainer = 0xFFFFFFFF
++surfaceContainerHigh = 0xFFF7F7F7
++surfaceContainerHighest = 0xFFECECEC
++onSurface = 0xFF000000
++onSurfaceVariant = 0xFF737373
++outline = 0xFFC9C9C9
++outlineVariant = 0xFFE3E3E3
++inverseSurface = 0xFF1C1C1E
++onInverseSurface = 0xFFF5F5F5
++inversePrimary = 0xFF7FB2FF
++shadow = 0xFF000000
++scrim = 0xFF000000
++surfaceTint = 0
++
++[colors.palette.dark]
++primary = 0xFF3482FF
++onPrimary = 0xFFFFFFFF
++primaryContainer = 0xFF17365F
++onPrimaryContainer = 0xFFB9D4FF
++secondary = 0xFF8A97A8
++onSecondary = 0xFF10141A
++secondaryContainer = 0xFF2A3138
++onSecondaryContainer = 0xFFC7D0DB
++tertiary = 0xFF00B578
++onTertiary = 0xFFFFFFFF
++tertiaryContainer = 0xFF0B3D28
++onTertiaryContainer = 0xFFA9E8CC
++error = 0xFFFF6B62
++onError = 0xFFFFFFFF
++errorContainer = 0xFF4A1712
++onErrorContainer = 0xFFFBDCD9
++surface = 0xFF000000
++surfaceDim = 0xFF000000
++surfaceBright = 0xFF2C2C2E
++surfaceContainerLowest = 0xFF0A0A0A
++surfaceContainerLow = 0xFF141414
++surfaceContainer = 0xFF1C1C1E
++surfaceContainerHigh = 0xFF242426
++surfaceContainerHighest = 0xFF303032
++onSurface = 0xFFFFFFFF
++onSurfaceVariant = 0xFF9D9DA3
++outline = 0xFF48484A
++outlineVariant = 0xFF2C2C2E
++inverseSurface = 0xFFF5F5F5
++onInverseSurface = 0xFF1C1C1E
++inversePrimary = 0xFF3482FF
++shadow = 0xFF000000
++scrim = 0xFF000000
++surfaceTint = 0
++
++[icons]
++style = "mingcute"
++
++[shapes]
++card = 20
++tile = 16
++button = 20
++
++[components.card]
++backgroundColor = "surfaceContainerLowest"
++radius = 20
++borderWidth = 0
++elevation = 0
++surfaceTintColor = 0
++margin = [10, 5, 10, 5]
++
++[components.tile]
++selectedTileColor = "primaryContainer"
++selectedColor = "onPrimaryContainer"
++iconColor = "onSurfaceVariant"
++radius = 16
++
++[components.button]
++backgroundColor = "primary"
++foregroundColor = "onPrimary"
++radius = 20
++elevation = 0
++padding = [18, 10, 18, 10]
++minHeight = 40
++
++[components.button.hovered]
++backgroundColor = 0xFF5D9BFF
++
++[components.button.pressed]
++overlayColor = 0x1A000000
++
++[components.button.disabled]
++backgroundColor = "surfaceContainerHighest"
++foregroundColor = "outline"
++
++[components.input]
++filled = true
++fillColor = "surfaceContainerHighest"
++radius = 14
++borderColor = "surfaceContainerHighest"
++borderWidth = 1
++focusedBorderColor = "primary"
++errorBorderColor = "error"
++padding = [14, 10, 14, 10]
++
++[components.navigation]
++backgroundColor = "surfaceContainerLowest"
++indicatorColor = "primaryContainer"
++indicatorRadius = 20
++selectedIconColor = "primary"
++unselectedIconColor = "onSurfaceVariant"
++selectedLabelColor = "primary"
++unselectedLabelColor = "onSurfaceVariant"
++elevation = 0
++
++[components.dialog]
++backgroundColor = "surfaceContainerLowest"
++radius = 24
++borderWidth = 0
++elevation = 0
++surfaceTintColor = 0
++barrierColor = 0x66000000
++
++[components.sheet]
++backgroundColor = "surfaceContainerLowest"
++radius = 28
++elevation = 0
++surfaceTintColor = 0
++dragHandleColor = "outline"
++
++[components.textButton]
++foregroundColor = "primary"
++overlayColor = 0x143482FF
++radius = 12
++padding = [10, 5, 10, 5]
++minHeight = 32
++
++[components.textButton.disabled]
++foregroundColor = "outline"
++
++[components.outlinedButton]
++foregroundColor = "onSurface"
++borderColor = "outlineVariant"
++borderWidth = 1
++radius = 20
++padding = [16, 8, 16, 8]
++minHeight = 36
++
++[components.outlinedButton.hovered]
++borderColor = "primary"
++
++[components.iconButton]
++foregroundColor = "onSurfaceVariant"
++overlayColor = 0x1A808080
++radius = 12
++iconSize = 19
++
++[components.search]
++backgroundColor = "surfaceContainerHighest"
++radius = 20
++borderColor = "surfaceContainerHighest"
++borderWidth = 1
++iconColor = "onSurfaceVariant"
++textColor = "onSurface"
++hintColor = "onSurfaceVariant"
++height = 36
++
++[components.appBar]
++backgroundColor = "surface"
++foregroundColor = "onSurface"
++iconColor = "onSurfaceVariant"
++elevation = 0
++surfaceTintColor = 0
++
++[components.segmented]
++backgroundColor = "surfaceContainerHighest"
++selectedColor = "surfaceContainerLowest"
++textColor = "onSurfaceVariant"
++selectedTextColor = "onSurface"
++radius = 16
++
++[components.sidebar]
++selectedColor = "primaryContainer"
++textColor = "onSurfaceVariant"
++selectedTextColor = "onSurface"
++iconColor = "onSurfaceVariant"
++selectedIconColor = "primary"
++radius = 12
++
++[components.menu]
++backgroundColor = "surfaceContainerLowest"
++textColor = "onSurface"
++radius = 16
++borderColor = "outlineVariant"
++borderWidth = 1
++elevation = 3
++surfaceTintColor = 0
++
++[components.tooltip]
++backgroundColor = "inverseSurface"
++textColor = "onInverseSurface"
++radius = 10
++borderWidth = 0
++padding = [10, 5, 10, 5]
++
++[components.toast]
++backgroundColor = "inverseSurface"
++textColor = "onInverseSurface"
++radius = 14
++borderWidth = 0
++elevation = 2
++
++[components.switch]
++thumbColor = 0xFFFFFFFF
++trackColor = "surfaceContainerHighest"
++trackOutlineColor = 0
++selectedThumbColor = 0xFFFFFFFF
++selectedTrackColor = "primary"
++selectedTrackOutlineColor = 0
++
++[components.slider]
++activeTrackColor = "primary"
++inactiveTrackColor = "surfaceContainerHighest"
++thumbColor = "primary"
++trackHeight = 4
++
++[components.progress]
++color = "primary"
++trackColor = "surfaceContainerHighest"
++thickness = 4
++radius = 2
++
++[components.badge]
++backgroundColor = "error"
++textColor = "onError"
++
++[components.chip]
++backgroundColor = "surfaceContainerHigh"
++selectedColor = "primaryContainer"
++textColor = "onSurface"
++radius = 16
++borderWidth = 0
++
++[components.divider]
++color = "outlineVariant"
++thickness = 1
++
++[components.scrollbar]
++thumbColor = "outline"
++radius = 6
++thickness = 6
++
++[layout]
++density = "comfortable"
+diff --git a/lib/src/theme/builtin.dart b/lib/src/theme/builtin.dart
+index 51c3311..84a2778 100644
+--- a/lib/src/theme/builtin.dart
++++ b/lib/src/theme/builtin.dart
+@@ -7,7 +7,8 @@
+ /// once as ordinary packages — see `ThemePackages.seedBundled`.
+ enum BuiltinTheme {
+   defaultTheme('default', 'Default'),
+-  amoled('amoled', 'AMOLED');
++  amoled('amoled', 'AMOLED'),
++  miuix('miuix', 'MIUIX');
+ 
+   const BuiltinTheme(this.id, this.label);
+ 
+diff --git a/lib/src/theme/settings.dart b/lib/src/theme/settings.dart
+index 41ead83..64468fb 100644
+--- a/lib/src/theme/settings.dart
++++ b/lib/src/theme/settings.dart
+@@ -24,7 +24,7 @@ mixin ThemeSettings on SqliteStore {
+   /// Built-in, installed, or custom image theme currently selected.
+   late final appThemePreset = propertyDefault(
+     'appThemePreset',
+-    BuiltinTheme.defaultTheme.id,
++    BuiltinTheme.miuix.id,
+   );
+ 
+   /// Last custom theme, so selecting a built-in preset does not discard it.
+diff --git a/pubspec.yaml b/pubspec.yaml
+index f9a95ac..a29d618 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -102,4 +102,5 @@ flutter:
+     # The built-in theme that is not the default: what a legacy theme mode
+     # migrates to, available without a network.
+     - assets/themes/amoled/
++    - assets/themes/miuix/
+   generate: true
